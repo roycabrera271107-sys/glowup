@@ -1,0 +1,25 @@
+/* assets/css/glowup.css — Paleta de Blush */
+:root {
+    --rosa: #E5A0B5;   /* encabezados */
+    --vino: #8E3A66;   /* bordes y títulos */
+    --fondo: #FFF3F3;  /* fondo claro */
+}
+
+body { background: var(--fondo); font-family: 'Inter', sans-serif; }
+h1, h2, h3, h4 { color: var(--vino); }
+.navbar-glowup { background: var(--rosa); }
+.navbar-glowup .nav-link,
+.navbar-glowup .navbar-brand { color: #fff; }
+.navbar-glowup .nav-link:hover { color: var(--vino); }
+.footer-glowup { background: var(--rosa); color: #fff; }
+.btn-glowup { background: var(--vino); color: #fff; border: none; }
+.btn-glowup:hover { background: #702c50; color: #fff; }
+.card { border-color: var(--rosa); }
+.card-producto img { height: 200px; object-fit: cover; }
+.badge-agotado { background: #6c757d; }
+.estrellas { color: #d4a017; }
+.btn-fav { color: var(--vino); font-size: 1.4rem; background: none; border: none; }
+
+@media print {
+    .navbar, .footer-glowup, .no-print { display: none !important; }
+}

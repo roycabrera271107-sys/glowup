@@ -1,0 +1,15 @@
+# Credenciales locales: cada quien tiene la suya
+config/db.php
+
+# Imágenes subidas desde el panel (se quedan en cada máquina)
+assets/img/productos/*
+!assets/img/productos/.gitkeep
+
+# Editor y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Dependencias (si usan Composer para Dompdf/PhpSpreadsheet)
+vendor/
