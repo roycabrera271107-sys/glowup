@@ -15,18 +15,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $correo = trim($_POST['correo'] ?? '');
     $contrasena = $_POST['contrasena'] ?? '';
 
-    $stmt = $pdo->prepare('SELECT id_usuario, nombre, contrasena_hash, id_rol FROM usuario WHERE correo = ?');
-    $stmt->execute([$correo]);
-    $usuario = $stmt->fetch();
+    $espera = segundos_bloqueo_login($correo);
+    if ($espera > 0) {
+        $error = 'Demasiados intentos fallidos. Intenta de nuevo en ' . (int) ceil($espera / 60) . ' minuto(s).';
+    } else {
+        $stmt = $pdo->prepare('SELECT id_usuario, nombre, contrasena_hash, id_rol FROM usuario WHERE correo = ?');
+        $stmt->execute([$correo]);
+        $usuario = $stmt->fetch();
 
-    if ($usuario && password_verify($contrasena, $usuario['contrasena_hash'])) {
-        iniciar_sesion($usuario);
-        flash('success', 'Bienvenida, ' . $usuario['nombre']);
-        redirigir(inicio_por_rol((int) $usuario['id_rol']));
+        if ($usuario && password_verify($contrasena, $usuario['contrasena_hash'])) {
+            limpiar_fallos_login($correo);
+            iniciar_sesion($usuario);
+            flash('success', 'Bienvenida, ' . $usuario['nombre']);
+            redirigir(inicio_por_rol((int) $usuario['id_rol']));
+        }
+
+        registrar_fallo_login($correo);
+        // Mensaje genérico: no revelamos si el correo existe (CP03)
+        $error = 'Correo o contraseña incorrectos.';
     }
-
-    // Mensaje genérico: no revelamos si el correo existe (CP03)
-    $error = 'Correo o contraseña incorrectos.';
 }
 
 $titulo = 'Iniciar sesión';

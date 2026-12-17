@@ -2,6 +2,17 @@
 // includes/funciones.php — Utilidades compartidas por TODO el equipo.
 
 if (session_status() === PHP_SESSION_NONE) {
+    // Cookie de sesión endurecida: JS no la lee (httponly), no viaja en peticiones
+    // de otros sitios (samesite) y PHP rechaza ids de sesión inventados (strict_mode).
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path'     => '/',
+        'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
     session_start();
 }
 
@@ -17,6 +28,7 @@ const EDO_CANCELADO = 4;
 
 const STOCK_MINIMO  = 5;  // alerta cuando el stock es <= 5
 const POR_PAGINA    = 12; // productos por página
+const HORAS_APARTADO = 72; // un pedido sin anticipo se cancela solo después de estas horas
 
 /** Escapa texto antes de imprimirlo en HTML (evita XSS). */
 function e($texto): string

@@ -13,3 +13,6 @@ Thumbs.db
 
 # Dependencias (si usan Composer para Dompdf/PhpSpreadsheet)
 vendor/
+
+# Diagnóstico local (trae contraseñas de prueba): no se sube
+verificar.php

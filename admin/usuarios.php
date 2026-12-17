@@ -42,6 +42,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($id_usuario === usuario_actual()['id_usuario']) {
             flash('warning', 'No puedes cambiar tu propio rol.');
+        } elseif (!in_array($id_rol, array_map('intval', array_column($roles, 'id_rol')), true)) {
+            flash('danger', 'Rol inválido.');
         } else {
             $pdo->prepare('UPDATE usuario SET id_rol = ? WHERE id_usuario = ?')
                 ->execute([$id_rol, $id_usuario]);
