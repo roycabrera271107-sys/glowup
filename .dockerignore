@@ -1,0 +1,9 @@
+.git
+.gitignore
+.vscode
+.idea
+# Credenciales y diagnóstico locales: nunca dentro de la imagen
+config/db.php
+verificar.php
+Dockerfile
+.dockerignore

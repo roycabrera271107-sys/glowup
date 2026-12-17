@@ -23,6 +23,7 @@ $busqueda   = $_GET['q'] ?? '';
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="<?= BASE_URL ?>/assets/css/glowup.css" rel="stylesheet">
     <meta name="csrf" content="<?= csrf_token() ?>">
+    <meta name="base-url" content="<?= e(BASE_URL) ?>">
 </head>
 <body>
 

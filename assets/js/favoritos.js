@@ -5,7 +5,8 @@ document.querySelectorAll('.btn-fav').forEach((boton) => {
     const icono = boton.querySelector('i');
     boton.disabled = true;
     try {
-      const resp = await fetch('/glowup/api/favorito.php', {
+      const base = document.querySelector('meta[name="base-url"]').content; // '/glowup' en XAMPP, '' en Render
+      const resp = await fetch(base + '/api/favorito.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': token },
         body: JSON.stringify({ id_producto: Number(boton.dataset.producto) }),

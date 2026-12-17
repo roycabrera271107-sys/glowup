@@ -16,7 +16,20 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-const BASE_URL      = '/glowup'; // carpeta dentro de htdocs
+// Carpeta web del proyecto: '/glowup' en XAMPP (htdocs/glowup) y '' en Docker/Render (raíz del sitio).
+// Se calcula sola comparando la carpeta del proyecto con la raíz de Apache; APP_BASE_URL la fuerza.
+define('BASE_URL', (static function (): string {
+    $forzada = getenv('APP_BASE_URL');
+    if ($forzada !== false) {
+        return rtrim($forzada, '/');
+    }
+    $raiz = str_replace('\\', '/', (string) realpath($_SERVER['DOCUMENT_ROOT'] ?? ''));
+    $app  = str_replace('\\', '/', dirname(__DIR__));
+    if ($raiz !== '' && stripos($app, rtrim($raiz, '/')) === 0) {
+        return rtrim(substr($app, strlen(rtrim($raiz, '/'))), '/');
+    }
+    return '/glowup'; // consola o servidor raro: el valor de XAMPP
+})());
 const ROL_ADMIN     = 1;
 const ROL_VENDEDOR  = 2;
 const ROL_CLIENTE   = 3;
